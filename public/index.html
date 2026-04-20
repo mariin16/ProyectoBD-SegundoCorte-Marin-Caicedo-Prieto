@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studytrack</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <main id="authView" class="auth-page">
+  
+    <section id="loginSection" class="auth-screen">
+      <div class="brand-header">
+        <div class="logo-box">
+          <h1>Studytrack</h1>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <h2>Iniciar sesión</h2>
+
+        <form id="loginForm" class="auth-form">
+          <label for="loginEmail">Correo electrónico</label>
+          <input type="email" id="loginEmail" placeholder="estudiante@universidad.edu" required />
+
+          <label for="loginPassword">Contraseña</label>
+          <input type="password" id="loginPassword" placeholder="••••••" required />
+
+          <div class="auth-actions-inline">
+            <button type="submit" class="btn btn-primary full">Iniciar sesión</button>
+          </div>
+
+          <p id="loginMessage" class="form-message"></p>
+        </form>
+
+        <p class="auth-switch">
+          ¿No tienes cuenta?
+          <button id="goRegisterBtn" class="link-btn" type="button">Regístrate aquí</button>
+        </p>
+      </div>
+    </section>
+
+   
+    <section id="registerSection" class="auth-screen hidden">
+      <div class="brand-header">
+        <div class="logo-box">
+          
+          <h1>Studytrack</h1>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <h2>Crear cuenta</h2>
+
+        <form id="registerForm" class="auth-form">
+          <label for="registerName">Nombre completo</label>
+          <input type="text" id="registerName" placeholder="Nombre completo" />
+
+          <label for="registerEmail">Correo electrónico</label>
+          <input type="email" id="registerEmail" placeholder="estudiante@universidad.edu" required />
+
+          <label for="registerPassword">Contraseña</label>
+          <input type="password" id="registerPassword" placeholder="••••••" required />
+
+          <label for="registerPassword2">Confirma contraseña</label>
+          <input type="password" id="registerPassword2" placeholder="••••••" required />
+
+          <button type="submit" class="btn btn-primary full">Crear cuenta</button>
+
+          <p id="registerMessage" class="form-message"></p>
+        </form>
+
+        <p class="auth-switch">
+          ¿Ya tienes cuenta?
+          <button id="goLoginBtn" class="link-btn" type="button">Inicia aquí</button>
+        </p>
+      </div>
+    </section>
+  </main>
+
+
+  <div id="appView" class="app-layout hidden">
+   
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="logo-box sidebar-logo">
+          
+          <h1>Studytrack</h1>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button class="nav-link active" data-view="dashboardView" type="button">
+             Tableros
+          </button>
+          <button class="nav-link" data-view="subjectsView" type="button">
+             Materias
+          </button>
+          <button class="nav-link" data-view="activitiesView" type="button">
+             Actividades
+          </button>
+          <button class="nav-link" data-view="calendarView" type="button">
+             Calendario
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <button id="logoutBtn" class="btn btn-primary full" type="button">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+       
+      <section id="dashboardView" class="content-view">
+        <header class="page-header">
+          <h2 id="welcomeTitle">Hola Estudiante</h2>
+          <p>Aquí está el resumen de tus materias y actividades pendientes.</p>
+        </header>
+
+        <section class="stats-grid">
+          <article class="stat-card">
+            
+            <div>
+              <h3>Total materias</h3>
+              <p id="totalSubjects">0</p>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            
+            <div>
+              <h3>Pendientes</h3>
+              <p id="totalPending">0</p>
+            </div>
+          </article>
+
+          <article class="stat-card danger">
+            
+            <div>
+              <h3>Atrasadas</h3>
+              <p id="totalLate">0</p>
+            </div>
+          </article>
+
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel danger-panel">
+            <div class="panel-header">
+              <h3>Actividades atrasadas</h3>
+            </div>
+            <div id="lateActivitiesList" class="panel-body empty-state">
+              No hay actividades atrasadas.
+            </div>
+          </article>
+
+          <article class="panel small-panel">
+            <div class="panel-header">
+              <h3>Este mes</h3>
+            </div>
+            <div class="panel-body month-summary">
+              <div id="currentMonthText">Mes actual</div>
+              <p id="monthPendingText">Tienes 0 actividades pendientes para este mes.</p>
+              <button class="btn btn-light" data-view-btn="calendarView" type="button">Abrir calendario</button>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header between">
+              <h3>Próximas entregas</h3>
+              <button class="link-btn" data-view-btn="activitiesView" type="button">Ver todas</button>
+            </div>
+            <div id="upcomingActivitiesList" class="panel-body empty-state">
+              No hay entregas próximas.
+            </div>
+          </article>
+        </section>
+      </section>
+
+      <!-- Materias -->
+      <section id="subjectsView" class="content-view hidden">
+        <header class="page-header header-actions">
+          <div>
+            <h2>Materias</h2>
+            <p>Gestiona tus clases y horarios.</p>
+          </div>
+          <button id="openSubjectModalBtn" class="btn btn-primary" type="button">+ Nueva materia</button>
+        </header>
+
+        <section id="subjectsList" class="cards-grid">
+        </section>
+      </section>
+
+      <!-- Actividades -->
+      <section id="activitiesView" class="content-view hidden">
+        <header class="page-header header-actions">
+          <div>
+            <h2>Actividades</h2>
+            <p>Administra tus entregas, parciales y tareas.</p>
+          </div>
+          <button id="openActivityModalBtn" class="btn btn-primary" type="button">+ Nueva actividad</button>
+        </header>
+
+        <section class="panel">
+          <div class="panel-header between wrap">
+            <div class="filter-group">
+              <label for="activityFilter">Ver todas:</label>
+              <select id="activityFilter">
+                <option value="all">Todas las actividades</option>
+                <option value="pending">Pendientes</option>
+                <option value="late">Atrasadas</option>
+                <option value="done">Completadas</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="subjectFilter">Materia:</label>
+              <select id="subjectFilter">
+                <option value="all">Todas</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="activities-table">
+              <thead>
+                <tr>
+                  <th>Estado</th>
+                  <th>Actividad</th>
+                  <th>Materia</th>
+                  <th>Fecha límite</th>
+                  <th>Tipo</th>
+                  <th>Porcentaje</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="activitiesTableBody">
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- calendario -->
+      <section id="calendarView" class="content-view hidden">
+        <header class="page-header header-actions">
+          <div>
+            <h2>Calendario</h2>
+            <p>Visualiza tus entregas mensuales.</p>
+          </div>
+
+          <div class="calendar-controls">
+            <button id="prevMonthBtn" class="btn btn-light" type="button">◀</button>
+            <div id="calendarMonthTitle" class="calendar-month-title">Mes Año</div>
+            <button id="nextMonthBtn" class="btn btn-light" type="button">▶</button>
+          </div>
+        </header>
+
+        <section class="calendar-panel">
+          <div class="calendar-header">
+            <div>Dom</div>
+            <div>Lun</div>
+            <div>Mar</div>
+            <div>Mié</div>
+            <div>Jue</div>
+            <div>Vie</div>
+            <div>Sáb</div>
+          </div>
+          <div id="calendarGrid" class="calendar-grid">
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- modal de materias-->
+  <div id="subjectModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="subjectModalTitle">Nueva materia</h2>
+      </div>
+
+      <form id="subjectForm" class="modal-form">
+        <input type="hidden" id="subjectId" />
+
+        <label for="subjectName">Nombre de la materia</label>
+        <input type="text" id="subjectName" placeholder="Ej: Metodología de la investigación" required />
+
+        <label for="subjectSchedule">Horario</label>
+        <input type="datetime-local" id="subjectSchedule" />
+
+        <label>Color de identificador</label>
+        <div class="color-picker">
+          <label><input type="radio" name="subjectColor" value="#90e37a" checked /><span style="background:#90e37a;"></span></label>
+          <label><input type="radio" name="subjectColor" value="#b53ddb" /><span style="background:#b53ddb;"></span></label>
+          <label><input type="radio" name="subjectColor" value="#4365dd" /><span style="background:#4365dd;"></span></label>
+          <label><input type="radio" name="subjectColor" value="#ff7a21" /><span style="background:#ff7a21;"></span></label>
+          <label><input type="radio" name="subjectColor" value="#3dd08a" /><span style="background:#3dd08a;"></span></label>
+          <label><input type="radio" name="subjectColor" value="#e5eb00" /><span style="background:#e5eb00;"></span></label>
+        </div>
+
+        <p id="subjectMessage" class="form-message"></p>
+
+        <div class="modal-actions">
+          <button id="cancelSubjectModalBtn" class="btn btn-secondary" type="button">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- modal de actividades-->
+  <div id="activityModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="activityModalTitle">Nueva actividad</h2>
+      </div>
+
+      <form id="activityForm" class="modal-form">
+        <input type="hidden" id="activityId" />
+
+        <label for="activityName">Nombre de la actividad</label>
+        <input type="text" id="activityName" placeholder="Ej: Taller 1" required />
+
+        <div class="form-row">
+          <div>
+            <label for="activitySubject">Materia</label>
+            <select id="activitySubject" required>
+              <option value="">Selecciona una materia</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="activityType">Tipo</label>
+            <select id="activityType" required>
+              <option value="">Selecciona un tipo</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label for="activityDate">Fecha y hora límite</label>
+            <input type="datetime-local" id="activityDate" required />
+          </div>
+
+          <div>
+            <label for="activityPercent">Porcentaje de nota (%)</label>
+            <input type="number" id="activityPercent" min="0" max="100" placeholder="0" />
+          </div>
+        </div>
+
+
+        <p id="activityMessage" class="form-message"></p>
+
+        <div class="modal-actions">
+          <button id="cancelActivityModalBtn" class="btn btn-secondary" type="button">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <template id="subjectCardTemplate">
+    <article class="subject-card">
+      <div class="subject-color-bar"></div>
+      <div class="subject-card-body">
+        <h3 class="subject-card-title"></h3>
+        <p class="subject-card-schedule"></p>
+      </div>
+      <div class="subject-card-actions">
+        <button class="icon-btn edit-subject-btn" type="button" title="Editar">Editar</button>
+        <button class="icon-btn delete-subject-btn" type="button" title="Eliminar">Borrar</button>
+      </div>
+    </article>
+  </template>
+
+  <template id="activityRowTemplate">
+    <tr>
+      <td class="activity-status"></td>
+      <td class="activity-name"></td>
+      <td class="activity-subject"></td>
+      <td class="activity-date"></td>
+      <td class="activity-type"></td>
+      <td class="activity-percent"></td>
+      <td class="activity-actions">
+
+        <button class="icon-btn edit-activity-btn" type="button" title="Editar">Editar</button>
+        <button class="icon-btn delete-activity-btn" type="button" title="Eliminar">Borrar</button>
+      </td>
+    </tr>
+  </template>
+
+  <script src="./app.js"></script>
+</body>
+</html>
